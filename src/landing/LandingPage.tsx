@@ -11,6 +11,16 @@ import {
   Upload,
   History,
   ChevronDown,
+  Clapperboard,
+  Cpu,
+  Eraser,
+  Images,
+  Layers,
+  ListChecks,
+  Maximize2,
+  Monitor,
+  Scissors,
+  Image as ImageIcon,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -60,6 +70,18 @@ const FEATURE_ICONS: LucideIcon[] = [
   History,
 ];
 const STEP_ICONS: LucideIcon[] = [Upload, Sparkles, FileSpreadsheet];
+const TOOL_ICONS: LucideIcon[] = [Eraser, Maximize2, Images, FileSpreadsheet];
+const STUDIO_ICONS: LucideIcon[] = [
+  Clapperboard,
+  Layers,
+  ImageIcon,
+  Scissors,
+  ListChecks,
+  Cpu,
+];
+
+/** ป้ายรูปแบบไฟล์ในภาพตัวอย่างหน้าต่าง Studio ชื่อรูปแบบเป็นภาษาอังกฤษทุกภาษาเหมือนในแอป */
+const STUDIO_FORMATS = ["MP4 · 4K", "ProRes 422 HQ", "ProRes 4444", "PNG · 200 MP"];
 
 /**
  * ตัวอย่างผลลัพธ์ในส่วนหัว — เป็นข้อความจริงให้ Google อ่านได้ ไม่ใช่รูปภาพ
@@ -111,6 +133,10 @@ export function LandingPage({ language }: { language: AppLanguage }) {
   const steps = t("landing.howItWorks.steps", { returnObjects: true as const });
   const features = t("landing.features.items", { returnObjects: true as const });
   const faqs = t("landing.faq.items", { returnObjects: true as const });
+  const tools = t("landing.tools.items", { returnObjects: true as const });
+  const studioItems = t("landing.studio.items", {
+    returnObjects: true as const,
+  });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -136,7 +162,7 @@ export function LandingPage({ language }: { language: AppLanguage }) {
           {/* ซ่อนบนจอเล็ก เพราะไม่มี JavaScript ทำเมนูพับได้ ปุ่มหลักยังอยู่ครบ */}
           <nav
             aria-label={t("landing.nav.label")}
-            className="hidden items-center gap-6 text-[13px] text-muted-foreground md:flex"
+            className="hidden items-center gap-5 text-[13px] text-muted-foreground lg:flex"
           >
             <a
               href="#how-it-works"
@@ -149,6 +175,18 @@ export function LandingPage({ language }: { language: AppLanguage }) {
               className="transition-colors duration-200 hover:text-foreground"
             >
               {t("landing.nav.features")}
+            </a>
+            <a
+              href="#tools"
+              className="transition-colors duration-200 hover:text-foreground"
+            >
+              {t("landing.nav.tools")}
+            </a>
+            <a
+              href="#studio"
+              className="transition-colors duration-200 hover:text-foreground"
+            >
+              {t("landing.nav.studio")}
             </a>
             <a
               href="#platforms"
@@ -409,6 +447,144 @@ export function LandingPage({ language }: { language: AppLanguage }) {
                     </h3>
                     <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
                       {feature.body}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── เครื่องมืออื่นบนเว็บ ────────────────────────────────── */}
+        <section id="tools" className="scroll-mt-14 border-b border-border">
+          <div className={`${container} py-16 md:py-20`}>
+            <h2 className="text-[26px] font-semibold tracking-tight">
+              {t("landing.tools.title")}
+            </h2>
+            <p className="mt-2 max-w-2xl text-[14.5px] text-muted-foreground">
+              {t("landing.tools.subtitle")}
+            </p>
+
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {tools.map((tool, index) => {
+                const Icon = TOOL_ICONS[index] ?? Sparkles;
+                return (
+                  <li
+                    key={tool.title}
+                    className="group rounded-xl border border-border bg-card p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-lg hover:shadow-primary/5"
+                  >
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="size-4.5" aria-hidden />
+                    </span>
+                    <h3 className="mt-4 text-[15px] font-semibold">
+                      {tool.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+                      {tool.body}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── แอปคอมพิวเตอร์ Onestocks Studio ──────────────────────
+            ยังไม่มีลิงก์ดาวน์โหลดสาธารณะ สิทธิ์ใช้เปิดเป็นรายบัญชีจากหน้า admin
+            ปุ่มจึงพาเข้าแอปไปติดต่อ เหมือนแพ็กเกจที่ยังไม่ตั้งราคา (ดู landing/plans.ts) */}
+        <section
+          id="studio"
+          className="scroll-mt-14 border-b border-border bg-sidebar"
+        >
+          <div className={`${container} py-16 md:py-20`}>
+            <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
+              <div>
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[12px] text-muted-foreground">
+                  <Monitor className="size-3.5 text-primary" aria-hidden />
+                  {t("landing.studio.badge")}
+                </p>
+                <h2 className="mt-4 text-[30px] font-semibold tracking-tight">
+                  {t("landing.studio.title")}
+                </h2>
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+                  {t("landing.studio.subtitle")}
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a href={APP_PATH} className={primaryButton}>
+                    {t("landing.studio.cta")}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </a>
+                </div>
+                <p className="mt-4 max-w-xl text-[12.5px] leading-relaxed text-subtle-foreground">
+                  {t("landing.studio.note")}
+                </p>
+              </div>
+
+              {/* ภาพตัวอย่างหน้าต่างโปรแกรม วาดด้วย HTML ไม่ใช่รูป จะได้คมทุกขนาดจอและไม่ต้องโหลดไฟล์ */}
+              <figure
+                aria-hidden
+                className="overflow-hidden rounded-xl border border-border bg-card shadow-lg shadow-primary/5"
+              >
+                <div className="flex items-center gap-1.5 border-b border-border px-3 py-2">
+                  <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+                  <span className="size-2.5 rounded-full bg-[#febc2e]" />
+                  <span className="size-2.5 rounded-full bg-[#28c840]" />
+                  <span className="ml-2 text-[11.5px] font-medium text-muted-foreground">
+                    Onestocks Studio
+                  </span>
+                </div>
+                <div className="grid grid-cols-[0.9fr_1.1fr] gap-3 p-3">
+                  <div className="rounded-lg border border-border bg-background p-3 font-mono text-[10.5px] leading-[1.7] text-subtle-foreground">
+                    <p className="mb-1 font-sans text-[10.5px] text-muted-foreground">
+                      {t("landing.studio.mockCode")}
+                    </p>
+                    <p>
+                      <span className="text-primary">&lt;canvas</span>{" "}
+                      id=&quot;c&quot;&gt;
+                    </p>
+                    <p>
+                      <span className="text-primary">function</span> render(t)
+                      {" {"}
+                    </p>
+                    <p className="pl-3">drawGlow(t);</p>
+                    <p className="pl-3">drawParticles(t);</p>
+                    <p>{"}"}</p>
+                  </div>
+                  <div className="relative aspect-video overflow-hidden rounded-lg bg-linear-to-br from-indigo-500 via-sky-400 to-emerald-300">
+                    <span className="absolute top-1/4 left-1/5 size-10 rounded-full bg-white/40 blur-md" />
+                    <span className="absolute right-1/5 bottom-1/4 size-14 rounded-full bg-fuchsia-300/50 blur-lg" />
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5 border-t border-border px-3 py-2.5">
+                  {STUDIO_FORMATS.map((format) => (
+                    <span
+                      key={format}
+                      className="rounded-full border border-border bg-muted px-2 py-0.5 text-[11px] font-medium"
+                    >
+                      {format}
+                    </span>
+                  ))}
+                </div>
+              </figure>
+            </div>
+
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {studioItems.map((item, index) => {
+                const Icon = STUDIO_ICONS[index] ?? Sparkles;
+                return (
+                  <li
+                    key={item.title}
+                    className="group rounded-xl border border-border bg-card p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-border-strong hover:shadow-lg hover:shadow-primary/5"
+                  >
+                    <Icon
+                      className="size-5 text-primary transition-transform duration-300 group-hover:scale-110"
+                      aria-hidden
+                    />
+                    <h3 className="mt-3 text-[15px] font-semibold">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+                      {item.body}
                     </p>
                   </li>
                 );

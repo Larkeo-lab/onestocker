@@ -462,12 +462,14 @@
   "landing": {
     "seo": {
       "title": "Onestocks — AI Titles & Keywords for Adobe Stock Images",
-      "description": "Upload images and let AI write titles, keywords and categories that match what is really in them. Export a CSV ready for Adobe Stock. Start free."
+      "description": "AI titles, keywords and categories for stock images, plus background removal, AI upscaling and the Onestocks Studio desktop app. Start free."
     },
     "nav": {
       "label": "Main menu",
       "howItWorks": "How it works",
       "features": "Features",
+      "tools": "Tools",
+      "studio": "Studio",
       "platforms": "Platforms",
       "pricing": "Pricing",
       "faq": "FAQ"
@@ -476,10 +478,10 @@
     "signUp": "Start free",
     "signUpCredits": "Sign up free · {{credits}} credits",
     "hero": {
-      "badge": "For contributors selling on Adobe Stock and other stock sites",
+      "badge": "For contributors on Adobe Stock and other stock sites · Web + desktop app",
       "titleLine1": "Titles and keywords",
       "titleLine2": "for stock images with AI",
-      "body": "Upload a batch of photos or videos and get titles, keywords and categories that match what is really in each file, then export a CSV and submit it to Adobe Stock right away. No more typing metadata one file at a time.",
+      "body": "Upload a batch of photos, videos or EPS files and get titles, keywords and categories that match what is really in each file, then export a CSV for Adobe Stock. Remove backgrounds and upscale images with AI on the web, and turn HTML animations into stock videos and images with the Onestocks Studio desktop app.",
       "secondaryCta": "See how it works",
       "note": "No credit card required · Sign up with Google"
     },
@@ -494,7 +496,7 @@
       "steps": [
         {
           "title": "Upload photos or videos",
-          "body": "Drag in JPG, PNG or WebP photos, or videos up to 60 seconds, many at once. Files are prepared in your browser before upload, so your originals never leave your computer."
+          "body": "Drag in JPG, PNG or WebP photos, EPS vectors, or videos up to 60 seconds, many at once. Photos and videos are prepared in your browser before upload, so your originals never leave your computer."
         },
         {
           "title": "AI writes the metadata",
@@ -536,6 +538,62 @@
         }
       ]
     },
+    "tools": {
+      "title": "More tools for stock work",
+      "subtitle": "Everything you need to get files ready, in the same account and with the same credits.",
+      "items": [
+        {
+          "title": "Remove background",
+          "body": "Cut out the subject with AI. Get a transparent PNG for design work, or a JPG on white for stock sites. HD mode keeps images at 4K or larger."
+        },
+        {
+          "title": "Upscale with AI",
+          "body": "Enlarge images to Full HD, 2K, 4K or 8K with AI (Topaz) so they are genuinely sharper, not just bigger. Transparent images stay transparent."
+        },
+        {
+          "title": "Library",
+          "body": "Every image you removed the background from or upscaled is saved, so you can download it again any time."
+        },
+        {
+          "title": "CSV for every platform",
+          "body": "Export in the Adobe Stock format or a general CSV, and keep every export so you can download it again without generating twice."
+        }
+      ]
+    },
+    "studio": {
+      "badge": "Desktop app · Mac and Windows",
+      "title": "Onestocks Studio",
+      "subtitle": "Paste an HTML animation and render it into stock-ready video and high-resolution images on your own computer. Nothing is uploaded and you never wait for a server.",
+      "items": [
+        {
+          "title": "HTML animation to video",
+          "body": "MP4 (H.264) or MOV ProRes 422 HQ, the format stock sites recommend, up to 4K. Pick the clip length and the animation loops seamlessly."
+        },
+        {
+          "title": "Transparent and green screen",
+          "body": "ProRes 4444 video and PNG or WebP images with a transparent background, or a black, white, green screen or custom color background."
+        },
+        {
+          "title": "Images up to 200 MP",
+          "body": "Save a still as JPG, PNG or WebP at 300 DPI, up to 200 megapixels depending on your computer. Crop to exactly the area you need."
+        },
+        {
+          "title": "Background removal on your computer",
+          "body": "Fast, Detailed or Flat color mode, with a before and after slider. Images never leave your computer. Available on Mac."
+        },
+        {
+          "title": "Render queue",
+          "body": "Line up many jobs, then render them all at once and keep working while they run."
+        },
+        {
+          "title": "Uses your computer's power",
+          "body": "Renders several parts at a time based on your CPU and memory, and shows the largest image and video your computer can make."
+        }
+      ],
+      "cta": "Ask about Studio",
+      "note": "Sign in to Studio with your Onestocks account. Studio access is enabled per account, so contact us to get it.",
+      "mockCode": "Paste HTML animation"
+    },
     "platforms": {
       "title": "Works with the stock sites you already sell on",
       "subtitle": "Export a CSV in the Adobe Stock format directly, and set title and keyword length limits to match other platforms."
@@ -556,7 +614,7 @@
         },
         {
           "question": "Which file types are supported?",
-          "answer": "JPG, PNG and WebP photos, plus MP4, MOV and WebM videos up to 60 seconds. You can upload many files at once."
+          "answer": "JPG, PNG and WebP photos, EPS vectors, plus MP4, MOV and WebM videos up to 60 seconds for titles and keywords. Background removal and upscaling also accept HEIC. You can upload many files at once."
         },
         {
           "question": "Are my original images uploaded to your server?",
@@ -577,16 +635,28 @@
         {
           "question": "Can I use it with platforms other than Adobe Stock?",
           "answer": "Yes. Choose the platforms you sell on in the Platforms page, such as Shutterstock, Freepik and iStock, then copy the metadata or export a general CSV."
+        },
+        {
+          "question": "What is Onestocks Studio?",
+          "answer": "A desktop app for Mac and Windows that turns HTML animations into MP4 or ProRes videos up to 4K and still images up to 200 MP, and removes backgrounds on your computer (Mac). Everything runs on your machine, so your files are not uploaded."
+        },
+        {
+          "question": "How do I get Onestocks Studio?",
+          "answer": "Studio access is enabled per account. Contact us from the app to get it, then sign in to Studio with the same Onestocks account you use on the web."
+        },
+        {
+          "question": "Do background removal and upscaling use credits?",
+          "answer": "Yes, they use credits from the same balance, and the app shows the cost before you start. If a job fails, no credits are used. Some sizes and modes need a paid plan."
         }
       ]
     },
     "closing": {
       "title": "Stop typing metadata one image at a time",
-      "body": "Spend the time shooting more, and let {{siteName}} handle your titles and keywords.",
+      "body": "Spend the time shooting more, and let {{siteName}} handle your titles, keywords and file prep.",
       "secondaryCta": "Already have an account? Open the app"
     },
     "footer": {
-      "tagline": "AI metadata for stock images"
+      "tagline": "AI metadata and tools for stock contributors"
     }
   },
   "viewer": {

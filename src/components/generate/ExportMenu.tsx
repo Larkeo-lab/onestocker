@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Button } from '@/components/ui/Button'
-import { EXPORT_FORMATS, exportAssets } from '@/lib/export'
+import { exportAssets, exportFormatsFor } from '@/lib/export'
 import { cn } from '@/lib/utils'
+import { usePlatformsStore } from '@/store/platforms'
 import type { Asset } from '@/types/asset'
 
 /** นานแค่ไหนที่ยังโชว์ว่าเพิ่งดาวน์โหลดไปกี่แถว */
@@ -13,6 +14,9 @@ const CONFIRM_MS = 2500
 export function ExportMenu({ assets }: { assets: Asset[] }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  // แพลตฟอร์มที่เพิ่มไว้ใน sidebar มีให้เลือกในเมนูนี้ด้วย
+  const selectedIds = usePlatformsStore((state) => state.selectedIds)
+  const formats = exportFormatsFor(selectedIds)
   const [exported, setExported] = useState<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -70,13 +74,13 @@ export function ExportMenu({ assets }: { assets: Asset[] }) {
 
           <div
             role="menu"
-            className="absolute right-0 z-50 mt-1 w-56 overflow-hidden rounded-lg border border-border bg-card py-1 shadow-lg"
+            className="absolute right-0 z-50 mt-1 max-h-[70vh] w-56 overflow-y-auto rounded-lg border border-border bg-card py-1 shadow-lg"
           >
             <p className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.08em] text-subtle-foreground uppercase">
               {t('exportMenu.chooseFormat')}
             </p>
 
-            {EXPORT_FORMATS.map((format) => (
+            {formats.map((format) => (
               <button
                 key={format.id}
                 type="button"

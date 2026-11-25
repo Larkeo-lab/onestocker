@@ -1,5 +1,6 @@
 import { adobeCategoryNumber } from '@/config/adobe'
-import { findPlatform, type Platform } from '@/config/platforms'
+import { findPlatform, PLATFORMS, type Platform } from '@/config/platforms'
+import { shutterstockCategories } from '@/config/shutterstock'
 import type { Asset } from '@/types/asset'
 
 import { downloadCsv, toCsv } from './csv'
@@ -61,6 +62,22 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     ],
   },
   {
+    id: 'shutterstock',
+    label: 'Shutterstock',
+    verified: true,
+    // คอลัมน์ตามหน้า "How do I include existing metadata with my content submission?"
+    // ของ Shutterstock: Filename, Description, Keywords, Categories ต้องมีครบ
+    // Description ของ Shutterstock คือ title ส่วนหมวดต้องแปลงจากหมวดของ Adobe
+    // คอลัมน์ Illustration / Mature Content / Editorial ไม่บังคับ จึงไม่ใส่
+    headers: ['Filename', 'Description', 'Keywords', 'Categories'],
+    row: (asset, platform) => [
+      asset.filename,
+      fit(asset.title, platform.limits.title),
+      keywordsFor(asset, platform),
+      shutterstockCategories(asset.category, asset.kind),
+    ],
+  },
+  {
     id: 'general',
     // ชื่อที่แสดงถูกแปลใน ExportMenu (exportMenu.generalFormat)
     label: 'General (all fields)',
@@ -76,8 +93,43 @@ export const EXPORT_FORMATS: ExportFormat[] = [
   },
 ]
 
+/**
+ * แพลตฟอร์มที่ยังไม่มีรูปแบบเฉพาะ ใช้คอลัมน์ชุดเดียวกับ General
+ * แต่ตัด title และ keywords ตามเพดานของเจ้านั้น (config/platforms.ts)
+ * ยังไม่ได้เทียบกับเทมเพลตทางการ จึงติดป้าย beta
+ */
+function platformFormat(platform: Platform): ExportFormat {
+  return {
+    id: platform.id,
+    label: platform.name,
+    verified: false,
+    headers: ['Filename', 'Title', 'Keywords', 'Category'],
+    row: (asset, target) => [
+      asset.filename,
+      fit(asset.title, target.limits.title),
+      keywordsFor(asset, target),
+      asset.category,
+    ],
+  }
+}
+
 export function findFormat(id: string): ExportFormat {
-  return EXPORT_FORMATS.find((format) => format.id === id) ?? EXPORT_FORMATS[0]
+  const dedicated = EXPORT_FORMATS.find((format) => format.id === id)
+  if (dedicated) return dedicated
+  const platform = PLATFORMS.find((item) => item.id === id)
+  return platform ? platformFormat(platform) : EXPORT_FORMATS[0]
+}
+
+/**
+ * รูปแบบที่แสดงในเมนู Export ตามแพลตฟอร์มที่เลือกไว้ใน sidebar เรียงตามลำดับที่เลือก
+ * General อยู่ท้ายเสมอ ไว้ใช้กับเจ้าที่ไม่ได้เลือก
+ */
+export function exportFormatsFor(selectedIds: string[]): ExportFormat[] {
+  const formats = selectedIds
+    .filter((id) => id !== 'general')
+    .filter((id) => PLATFORMS.some((platform) => platform.id === id))
+    .map(findFormat)
+  return [...formats, findFormat('general')]
 }
 
 /** 2026-09-11 */
