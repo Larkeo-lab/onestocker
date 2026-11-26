@@ -21,9 +21,66 @@ function fit(value: string, max: number | null): string {
   return (space > max * 0.6 ? cut.slice(0, space) : cut).trim()
 }
 
+/**
+ * คำที่ใช้ได้กับไฟล์เวกเตอร์ (EPS) เท่านั้น ตรงกับ vectorOnlyTerms ฝั่งเซิร์ฟเวอร์
+ * ตัดซ้ำตอน export ด้วย เพราะผลลัพธ์เก่าที่สร้างก่อนมีกฎนี้ยังมีคำว่า vector ติดวิดีโออยู่
+ */
+const VECTOR_ONLY = /(^|[^a-z0-9])(vectors?|eps|svg)([^a-z0-9]|$)/i
+
+/**
+ * คำที่ Vecteezy ไม่รับ เพราะบอกแค่ชนิดไฟล์ ตรงกับ vecteezyObviousTerms ฝั่งเซิร์ฟเวอร์
+ */
+const VECTEEZY_OBVIOUS =
+  /(^|\s)(photos?|photograph|images?|picture|videos?|footage|clip|vectors?|eps|svg|graphics?)(\s|$)/i
+
+/** ตัดคำว่า vector / eps / svg ออกจาก title แล้วเก็บช่องว่างให้เรียบร้อย */
+function withoutVectorWords(title: string): string {
+  return title
+    .replace(/(^|[^a-z0-9])(vectors?|eps|svg)(?=[^a-z0-9]|$)/gi, '$1')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.])/g, '$1')
+    .replace(/[\s,]+$/, '')
+    .trim()
+}
+
+/** title ของไฟล์ที่ไม่ใช่เวกเตอร์ต้องไม่มีคำว่า vector (ผลลัพธ์เก่ายังมีติดมา) */
+function titleFor(asset: Asset): string {
+  return asset.kind === 'vector' ? asset.title : withoutVectorWords(asset.title)
+}
+
+function usableKeywords(asset: Asset): string[] {
+  if (asset.kind === 'vector') return asset.keywords
+  return asset.keywords.filter((keyword) => !VECTOR_ONLY.test(keyword))
+}
+
 /** ตัดจำนวนคีย์เวิร์ดให้พอดีเพดาน คำแรก ๆ สำคัญที่สุดจึงตัดจากท้าย */
 function keywordsFor(asset: Asset, platform: Platform): string {
-  return asset.keywords.slice(0, platform.limits.keywords).join(', ')
+  return usableKeywords(asset).slice(0, platform.limits.keywords).join(', ')
+}
+
+/** คีย์เวิร์ดของ Vecteezy: ตัวอักษร ตัวเลข เว้นวรรคเท่านั้น ("sci-fi" → "sci fi") ไม่มีคำบอกชนิดไฟล์ */
+function vecteezyKeywords(asset: Asset, platform: Platform): string {
+  const seen = new Set<string>()
+  const out: string[] = []
+  for (const raw of asset.keywords) {
+    const keyword = raw
+      .replace(/['’]/g, '')
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+      .trim()
+      .toLowerCase()
+    if (!keyword || VECTEEZY_OBVIOUS.test(keyword) || seen.has(keyword)) continue
+    seen.add(keyword)
+    out.push(keyword)
+  }
+  return out.slice(0, platform.limits.keywords).join(', ')
+}
+
+/** title ของ Vecteezy รับแค่ตัวอักษร ตัวเลข เว้นวรรค และ . , - ' */
+function vecteezyTitle(title: string): string {
+  return title
+    .replace(/[^\p{L}\p{M}\p{N}.,\-' ]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 export type ExportFormat = {
@@ -60,7 +117,7 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     headers: ['Filename', 'Title', 'Keywords', 'Category', 'Releases'],
     row: (asset, platform) => [
       asset.filename,
-      fit(asset.title, platform.limits.title),
+      fit(titleFor(asset), platform.limits.title),
       keywordsFor(asset, platform),
       adobeCategoryNumber(asset.category),
       '',
@@ -78,7 +135,7 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     headers: ['Filename', 'Description', 'Keywords', 'Categories'],
     row: (asset, platform) => [
       asset.filename,
-      fit(asset.title, platform.limits.title),
+      fit(titleFor(asset), platform.limits.title),
       keywordsFor(asset, platform),
       shutterstockCategories(asset.category, asset.kind),
     ],
@@ -94,9 +151,9 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     headers: ['Filename', 'Title', 'Description', 'Keywords'],
     row: (asset, platform) => [
       asset.filename,
-      fit(asset.title, platform.limits.title),
+      fit(vecteezyTitle(withoutVectorWords(asset.title)), platform.limits.title),
       '',
-      keywordsFor(asset, platform),
+      vecteezyKeywords(asset, platform),
     ],
   },
   {
@@ -108,7 +165,7 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     headers: ['Filename', 'Title', 'Keywords', 'Category'],
     row: (asset, platform) => [
       asset.filename,
-      fit(asset.title, platform.limits.title),
+      fit(titleFor(asset), platform.limits.title),
       keywordsFor(asset, platform),
       asset.category,
     ],
@@ -128,7 +185,7 @@ function platformFormat(platform: Platform): ExportFormat {
     headers: ['Filename', 'Title', 'Keywords', 'Category'],
     row: (asset, target) => [
       asset.filename,
-      fit(asset.title, target.limits.title),
+      fit(titleFor(asset), target.limits.title),
       keywordsFor(asset, target),
       asset.category,
     ],

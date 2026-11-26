@@ -447,6 +447,7 @@ export function GenerateProvider({ children }: { children: ReactNode }) {
         filename: asset.filename,
         frameKeys: asset.frameKeys,
         platformIds: [activePlatformId],
+        kind: asset.kind,
       }
 
       try {

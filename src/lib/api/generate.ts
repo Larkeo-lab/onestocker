@@ -10,6 +10,8 @@ export type GenerateRequest = {
   frameKeys?: string[]
   /** ID ของแพลตฟอร์มที่เลือกไว้ ใช้ตัดคีย์เวิร์ดตาม limit ของแต่ละ platform */
   platformIds: string[]
+  /** ชนิดไฟล์ เซิร์ฟเวอร์ใช้แยกคำสั่งของ EPS (vector) ออกจากรูปและวิดีโอ */
+  kind?: 'image' | 'video' | 'vector'
 }
 
 export type GenerateResponse = {
