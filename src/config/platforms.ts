@@ -132,6 +132,14 @@ export const PLATFORMS: Platform[] = [
     limits: { title: 100, description: 250, keywords: 30 },
   },
   {
+    // ยังไม่มีโลโก้ใน public/platformIcon/ ใช้อักษรย่อแทน
+    id: 'miricanvas',
+    name: 'MiriCanvas',
+    monogram: 'Mi',
+    color: '#3DBFD9',
+    limits: { title: 100, description: 200, keywords: 30 },
+  },
+  {
     id: 'general',
     name: 'General',
     monogram: 'Gn',
