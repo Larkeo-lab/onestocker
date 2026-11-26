@@ -33,8 +33,13 @@ export function toCsv(headers: string[], rows: string[][]): string {
  * ใส่ BOM ไว้ข้างหน้าเพราะ Excel บน Windows อ่านไฟล์ UTF-8 ที่ไม่มี BOM
  * เป็นภาษาท้องถิ่น ทำให้ภาษาไทยและลาวกลายเป็นตัวยึกยือ
  */
-export function downloadCsv(filename: string, content: string): void {
-  const blob = new Blob(['﻿' + content], {
+export function downloadCsv(
+  filename: string,
+  content: string,
+  { bom = true }: { bom?: boolean } = {},
+): void {
+  // เว็บขายรูปบางเจ้าตรวจชื่อคอลัมน์แบบตรงตัว BOM ทำให้คอลัมน์แรกกลายเป็น "\ufeffFilename" (ดู ExportFormat.bom)
+  const blob = new Blob([(bom ? '﻿' : '') + content], {
     type: 'text/csv;charset=utf-8',
   })
   const url = URL.createObjectURL(blob)

@@ -37,6 +37,11 @@ export type ExportFormat = {
    * false = เดาจากรูปแบบทั่วไป ต้องเทียบกับเอกสารของเจ้านั้นก่อนใช้จริง
    */
   verified: boolean
+  /**
+   * false = ไม่ใส่ BOM หน้าไฟล์ สำหรับเจ้าที่ตรวจชื่อคอลัมน์แบบตรงตัว
+   * ไม่ระบุ = ใส่ BOM ให้ Excel อ่านภาษาไทยและลาวได้
+   */
+  bom?: boolean
 }
 
 /**
@@ -65,6 +70,7 @@ export const EXPORT_FORMATS: ExportFormat[] = [
     id: 'shutterstock',
     label: 'Shutterstock',
     verified: true,
+    bom: false,
     // คอลัมน์ตามหน้า "How do I include existing metadata with my content submission?"
     // ของ Shutterstock: Filename, Description, Keywords, Categories ต้องมีครบ
     // Description ของ Shutterstock คือ title ส่วนหมวดต้องแปลงจากหมวดของ Adobe
@@ -75,6 +81,22 @@ export const EXPORT_FORMATS: ExportFormat[] = [
       fit(asset.title, platform.limits.title),
       keywordsFor(asset, platform),
       shutterstockCategories(asset.category, asset.kind),
+    ],
+  },
+  {
+    id: 'vecteezy',
+    label: 'Vecteezy',
+    verified: true,
+    bom: false,
+    // Vecteezy ต้องการ 4 คอลัมน์แรกชื่อ Filename, Title, Description, Keywords ตามลำดับนี้
+    // ชื่อหรือลำดับไม่ตรงจะปฏิเสธทั้งไฟล์ (Vecteezy blog: "Contributors: use a CSV to upload
+    // metadata faster") ไม่มีคอลัมน์หมวด และ Description ไม่บังคับ ยังไม่มีข้อมูลนี้จึงเว้นว่าง
+    headers: ['Filename', 'Title', 'Description', 'Keywords'],
+    row: (asset, platform) => [
+      asset.filename,
+      fit(asset.title, platform.limits.title),
+      '',
+      keywordsFor(asset, platform),
     ],
   },
   {
@@ -156,7 +178,7 @@ export function exportAssets(assets: Asset[], formatId: string): number {
     format.headers,
     ready.map((asset) => format.row(asset, platform)),
   )
-  downloadCsv(`${formatId}-${today()}.csv`, csv)
+  downloadCsv(`${formatId}-${today()}.csv`, csv, { bom: format.bom })
 
   return ready.length
 }
